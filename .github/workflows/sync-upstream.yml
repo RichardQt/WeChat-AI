@@ -1,0 +1,36 @@
+name: Sync Upstream
+
+permissions:
+  contents: write
+  actions: write
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync_with_upstream:
+    name: Sync latest commits from upstream repo
+    runs-on: ubuntu-latest
+    if: github.repository == 'RichardQt/WeChat-AI'
+    steps:
+      - name: Checkout target repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Sync upstream changes
+        id: sync
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        with:
+          upstream_sync_repo: SMNETSTUDIO/WeChat-AI
+          upstream_sync_branch: master
+          target_sync_branch: master
+          target_repo_token: ${{ secrets.SYNC_TOKEN }}
+          test_mode: false
+      - name: Check sync status
+        if: failure()
+        run: |
+          echo "::error::自动同步遇到冲突或失败，请前往仓库手动排查合并。"
+          exit 1
