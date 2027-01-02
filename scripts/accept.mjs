@@ -35,6 +35,7 @@ console.log("root:", root);
 run("pnpm", ["typecheck"]);
 run("pnpm", ["test"]);
 run(process.execPath, ["scripts/sync-cf-worker.mjs", "--check"]);
+run(process.execPath, ["scripts/sync-site-docs.mjs", "--check"]);
 run("pnpm", [
   "--filter",
   "@wechat-ai/api",
@@ -63,12 +64,14 @@ const required = [
   "apps/api/public/app.html",
   "apps/api/public/admin.html",
   "apps/api/public/chatflow.html",
+  "site/index.html",
+  "site/docs.html",
+  "site/docs-data.js",
   "docs/runbook.md",
   "docs/e2e-checklist.md",
   "docs/admin-api.md",
   "docs/ai-gateway.md",
   "docs/chatflow.md",
-  "docs/adr/0001-ilink-direct.md",
   "packages/ilink/src/client.ts",
   "packages/core/src/chat-service.ts",
   "packages/core/src/chatflow/engine.ts",
